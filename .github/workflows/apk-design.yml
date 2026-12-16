@@ -1,5 +1,7 @@
 name: APK design bureau
 on:
+  push:
+    branches: [design-bureau]
   workflow_dispatch:
 jobs:
   apk:
