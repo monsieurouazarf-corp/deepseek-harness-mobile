@@ -22,6 +22,30 @@ import androidx.compose.ui.graphics.Color
 // ---- Primitive scales -------------------------------------------------------
 
 object Ds {
+    // Desktop Harness "neutral-bluish" scale (packages/client/ui-theme design-platform.css).
+    val Bl00 = Color(0xFFFFFFFF)
+    val Bl50 = Color(0xFFF9FAFB)
+    val Bl60 = Color(0xFFF5F6F7)
+    val Bl75 = Color(0xFFF1F3F5)
+    val Bl100 = Color(0xFFEBEEF2)
+    val Bl150 = Color(0xFFE9ECF2)
+    val Bl200 = Color(0xFFE1E5EE)
+    val Bl300 = Color(0xFFCFD3D6)
+    val Bl400 = Color(0xFFADB2B8)
+    val Bl500 = Color(0xFF979DA6)
+    val Bl600 = Color(0xFF81858C)
+    val Bl700 = Color(0xFF61666B)
+    val Bl750 = Color(0xFF43454A)
+    val Bl800 = Color(0xFF353538)
+    val Bl850 = Color(0xFF2C2C2E)
+    val Bl875 = Color(0xFF232324)
+    val Bl900 = Color(0xFF1B1B1C)
+    val Bl950 = Color(0xFF151517)
+    val Bl1000 = Color(0xFF0F1115)
+    // Desktop accent: deepseek-500 (light) / deepseek-400 (dark).
+    val DeskAccentLight = Color(0xFF4176E6)
+    val DeskAccentDark = Color(0xFF7AAAFF)
+
     // Ink neutrals (dark). The scale is deliberately cool-green rather than blue: pure grey
     // surfaces read as "dead" next to the accent, and a hint of hue keeps the ink from going flat.
     val Ink00 = Color(0xFFFFFFFF)
@@ -164,35 +188,35 @@ object DsDark {
     // Caption text is 11-12sp, so it needs 4.5:1. Ink500 read 3.41:1 on the canvas and 3.15:1 on
     // cards. Ink400 is the quietest rung that still clears it on every fill (5.22 canvas, 4.82 card,
     // 4.54 on the lightest layer), so the caption now shares the tertiary label's value.
-    val bgBase = Ds.Ink950
-    val bgLayer1 = Ds.Ink875
-    val bgLayer2 = Ds.Ink900
-    val bgLayer3 = Ds.Ink850
-    val bgModulePlatform = Ds.Ink850
-    val borderL1 = Ds.Ink825
-    val borderL2 = Ds.Ink800
-    val borderL3 = Ds.Ink750
-    val brandPrimary = Ds.Ink50
-    val onBrandPrimary = Ds.Ink950
-    val labelPrimary = Ds.Ink50
-    val labelSecondary = Ds.Ink300
-    val labelTertiary = Ds.Ink400
-    val labelCaption = Ds.Ink400
-    val labelDimmed = Ds.Ink700
-    val accent = Ds.Deepseek450
-    val onAccent = Ds.Ink950
+    val bgBase = Ds.Bl950
+    val bgLayer1 = Ds.Bl875
+    val bgLayer2 = Ds.Bl850
+    val bgLayer3 = Ds.Bl800
+    val bgModulePlatform = Ds.Bl800
+    val borderL1 = Color(0x0FFFFFFF)
+    val borderL2 = Color(0x1FFFFFFF)
+    val borderL3 = Color(0x29FFFFFF)
+    val brandPrimary = Ds.Bl50
+    val onBrandPrimary = Ds.Bl950
+    val labelPrimary = Ds.Bl50
+    val labelSecondary = Ds.Bl300
+    val labelTertiary = Ds.Bl400
+    val labelCaption = Ds.Bl500
+    val labelDimmed = Ds.Bl750
+    val accent = Ds.DeskAccentDark
+    val onAccent = Ds.Bl1000
     val accentTertiary = Ds.Deepseek900
-    val accentHover = Ds.Deepseek400
+    val accentHover = Ds.Deepseek300
     val accentBorder = Color(0xFF233256)
     val hover = Color(0x14FFFFFF)
-    val hoverSolid = Ds.Ink850
+    val hoverSolid = Ds.Bl800
     val hoverAccent = Color(0x3DFFFFFF)
     val active = Color(0x24FFFFFF)
     val dangerHover = Color(0x26F87171)
-    val buttonPrimaryHover = Ds.Ink25
-    val buttonPrimaryDimmed = Ds.Ink750
-    val buttonInfoFill = Ds.Deepseek450
-    val buttonInfoHover = Ds.Ink400
+    val buttonPrimaryHover = Ds.Bl100
+    val buttonPrimaryDimmed = Ds.Bl750
+    val buttonInfoFill = Ds.DeskAccentDark
+    val buttonInfoHover = Ds.Deepseek500
     val error = Ds.Red400
     val errorSecondary = Color(0xFFF25A5A)
     val errorTertiary = Ds.Red900
@@ -207,21 +231,21 @@ object DsDark {
     val warnSecondary = Color(0xFFF7C36D)
     val warnTertiary = Ds.Amber900
     val warnBorder = Color(0xFF3A3220)
-    val toastBg = Ds.Ink750
-    val tooltipBg = Ds.Ink850
-    val userBubble = Ds.Ink850
-    val userBubbleHighlight = Ds.Ink800
-    val composerCard = Ds.Ink900
-    val sidebar = Ds.Ink950
-    val sidebarNavActive = Ds.Ink850
+    val toastBg = Ds.Bl750
+    val tooltipBg = Ds.Bl750
+    val userBubble = Ds.Bl850
+    val userBubbleHighlight = Ds.Bl800
+    val composerCard = Ds.Bl875
+    val sidebar = Ds.Bl950
+    val sidebarNavActive = Ds.Bl800
     val sidebarNavAccent = Ds.Deepseek900
-    val sidebarNavHover = Ds.Ink875
-    val tipSurface = Ds.Ink875
-    val codeBlockBg = Ds.Ink900
-    val codeBlockBanner = Ds.Ink875
-    val inlineCode = Ds.Ink800
-    val citation = Ds.Ink850
-    val markdownTag = Ds.Ink800
+    val sidebarNavHover = Ds.Bl850
+    val tipSurface = Ds.Bl875
+    val codeBlockBg = Ds.Bl900
+    val codeBlockBanner = Ds.Bl875
+    val inlineCode = Ds.Bl800
+    val citation = Ds.Bl850
+    val markdownTag = Ds.Bl800
     val overlayMask = Color(0x99000000)
     val syntaxConstant = Ds.SyntaxConstantDark
     val syntaxString = Ds.SyntaxStringDark
@@ -237,35 +261,35 @@ object DsDark {
 
 /** Semantic alias tokens for the light "Paper" theme. */
 object DsLight {
-    val bgBase = Ds.Paper50
-    val bgLayer1 = Ds.Paper25
-    val bgLayer2 = Ds.Paper75
-    val bgLayer3 = Ds.Paper150
-    val bgModulePlatform = Ds.Paper150
-    val borderL1 = Ds.Paper150
-    val borderL2 = Ds.Paper200
-    val borderL3 = Ds.Paper300
-    val brandPrimary = Ds.Paper1000
-    val onBrandPrimary = Ds.Paper50
-    val labelPrimary = Ds.Paper1000
-    val labelSecondary = Ds.Paper700
-    val labelTertiary = Ds.Paper650
-    val labelCaption = Ds.Paper640
-    val labelDimmed = Ds.Paper300
-    val accent = Ds.Deepseek600
-    val onAccent = Ds.Paper00
+    val bgBase = Ds.Bl00
+    val bgLayer1 = Ds.Bl00
+    val bgLayer2 = Ds.Bl00
+    val bgLayer3 = Ds.Bl00
+    val bgModulePlatform = Ds.Bl60
+    val borderL1 = Color(0x0A000000)
+    val borderL2 = Color(0x1A000000)
+    val borderL3 = Color(0x1F000000)
+    val brandPrimary = Ds.Bl1000
+    val onBrandPrimary = Ds.Bl00
+    val labelPrimary = Ds.Bl1000
+    val labelSecondary = Ds.Bl700
+    val labelTertiary = Ds.Bl700
+    val labelCaption = Ds.Bl700
+    val labelDimmed = Ds.Bl200
+    val accent = Ds.DeskAccentLight
+    val onAccent = Ds.Bl00
     val accentTertiary = Color(0xFFE7ECFB)
     val accentHover = Color(0xFF2F4FCB)
     val accentBorder = Color(0xFFC7D3F7)
-    val hover = Color(0x0F26241F)
-    val hoverSolid = Ds.Paper100
-    val hoverAccent = Color(0x2426241F)
-    val active = Color(0x1A26241F)
+    val hover = Color(0x0F263148)
+    val hoverSolid = Ds.Bl75
+    val hoverAccent = Color(0x24263148)
+    val active = Color(0x1A263148)
     val dangerHover = Color(0x0DD92D20)
-    val buttonPrimaryHover = Ds.Paper800
-    val buttonPrimaryDimmed = Ds.Paper150
-    val buttonInfoFill = Ds.Deepseek600
-    val buttonInfoHover = Color(0xFF2F4FCB)
+    val buttonPrimaryHover = Ds.Bl750
+    val buttonPrimaryDimmed = Ds.Bl100
+    val buttonInfoFill = Ds.DeskAccentLight
+    val buttonInfoHover = Ds.Deepseek400
     // Text variants, per the Paper contrast table: the saturated fills fail small-text AA on
     // paper, so `error`/`success` here are the readable text tones and the fill tones live in the
     // secondary slots.
@@ -283,21 +307,21 @@ object DsLight {
     val warnSecondary = Color(0xFFE09A2E)
     val warnTertiary = Ds.Amber100
     val warnBorder = Color(0xFFF0D8AE)
-    val toastBg = Ds.Paper1000
-    val tooltipBg = Ds.Paper800
-    val userBubble = Ds.Paper150
-    val userBubbleHighlight = Ds.Paper200
-    val composerCard = Ds.Paper00
-    val sidebar = Ds.Paper50
-    val sidebarNavActive = Ds.Paper150
+    val toastBg = Ds.Bl800
+    val tooltipBg = Ds.Bl850
+    val userBubble = Ds.Bl75
+    val userBubbleHighlight = Ds.Bl100
+    val composerCard = Ds.Bl00
+    val sidebar = Ds.Bl50
+    val sidebarNavActive = Ds.Bl100
     val sidebarNavAccent = Color(0xFFE7ECFB)
-    val sidebarNavHover = Ds.Paper100
-    val tipSurface = Ds.Paper100
-    val codeBlockBg = Ds.Paper75
-    val codeBlockBanner = Ds.Paper100
-    val inlineCode = Ds.Paper150
-    val citation = Color(0xFFE7ECFB)
-    val markdownTag = Ds.Paper150
+    val sidebarNavHover = Ds.Bl75
+    val tipSurface = Ds.Bl75
+    val codeBlockBg = Ds.Bl60
+    val codeBlockBanner = Ds.Bl75
+    val inlineCode = Ds.Bl100
+    val citation = Ds.Bl75
+    val markdownTag = Ds.Bl100
     // Warm-tinted dim rather than pure black: a black scrim on paper reads as a hole in the page.
     val overlayMask = Color(0x731B1A17)
     val syntaxConstant = Ds.SyntaxConstantLight

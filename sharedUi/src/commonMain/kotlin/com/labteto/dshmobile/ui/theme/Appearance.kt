@@ -92,9 +92,9 @@ enum class AccentPalette(
 ) {
     Ink(
         key = "ink", label = "Ink blue",
-        dark = Color(0xFF6E9BFF), darkHover = Color(0xFF82AAFF), darkSoft = Color(0xFF141A2B),
-        onDark = Color(0xFF0B0C0F),
-        light = Color(0xFF3D5FE0), lightHover = Color(0xFF2F4FCB), lightSoft = Color(0xFFE7ECFB),
+        dark = Color(0xFF7AAAFF), darkHover = Color(0xFFB7C8FE), darkSoft = Color(0xFF283142),
+        onDark = Color(0xFF0F1115),
+        light = Color(0xFF4176E6), lightHover = Color(0xFF7AAAFF), lightSoft = Color(0xFFEDF3FE),
         onLight = Color(0xFFFFFFFF),
     ),
     Violet(

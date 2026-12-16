@@ -1,6 +1,16 @@
 package com.labteto.dshmobile.ui.theme
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
+import com.labteto.dshmobile.shared.resources.Res
+import com.labteto.dshmobile.shared.resources.dsh_wallpaper
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.Indication
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.material3.MaterialTheme
@@ -217,6 +227,28 @@ private fun DsColors.amoled(): DsColors = copy(
     toastBg = Color(0xFF1C1E24),
 )
 
+/**
+ * Dark theme over the wallpaper, like the desktop Harness: the canvas and sidebar go see-through
+ * and the reading surfaces turn into translucent violet-black panels.
+ */
+private fun DsColors.overWallpaper(): DsColors {
+    val panel = Color(0xB8140C26)
+    return copy(
+        bgBase = Color.Transparent,
+        bgLayer1 = panel,
+        bgLayer2 = panel,
+        bgLayer3 = Color(0xCC1C1033),
+        composerCard = panel,
+        sidebar = Color(0xA80A0712),
+        codeBlockBg = Color(0xCC0A0712),
+        codeBlockBanner = Color(0xCC140C26),
+    )
+}
+
+/** Wallpaper settings, same as the desktop plugin panel: opacity 20 %, dark veil 20 %, blur 0. */
+private const val WALLPAPER_OPACITY = 0.20f
+private const val WALLPAPER_VEIL_DARK = 0.20f
+
 /** The full palette as a CompositionLocal. */
 val LocalDsColors = staticCompositionLocalOf { DsThemeTokens.light }
 
@@ -337,6 +369,7 @@ fun DshTheme(
     val ds = (if (dark) DsThemeTokens.dark else DsThemeTokens.light)
         .withAccent(customization.accentRamp, dark)
         .let { if (dark && customization.amoled) it.amoled() else it }
+        .let { if (dark && !customization.amoled) it.overWallpaper() else it }
     val scheme = if (dark) materialDarkScheme(ds) else materialLightScheme(ds)
     val density = LocalDensity.current
     val scaledDensity = Density(density = density.density, fontScale = density.fontScale * customization.fontSize.scale)
@@ -353,10 +386,21 @@ fun DshTheme(
             typography = DsTypography,
             shapes = DsMaterialShapes,
             content = {
-                if (indication == null) {
-                    content()
-                } else {
-                    CompositionLocalProvider(LocalIndication provides indication(LocalIndication.current, ds.accent)) { content() }
+                Box(Modifier.fillMaxSize().background(if (dark) Color(0xFF0B0C0F) else ds.bgBase)) {
+                    if (dark && !customization.amoled) {
+                        Image(
+                            painter = painterResource(Res.drawable.dsh_wallpaper),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize().alpha(WALLPAPER_OPACITY),
+                        )
+                        Box(Modifier.fillMaxSize().background(Color(0xFF05020C).copy(alpha = WALLPAPER_VEIL_DARK)))
+                    }
+                    if (indication == null) {
+                        content()
+                    } else {
+                        CompositionLocalProvider(LocalIndication provides indication(LocalIndication.current, ds.accent)) { content() }
+                    }
                 }
             },
         )
