@@ -196,8 +196,8 @@ object DsDark {
     val borderL1 = Color(0x0FFFFFFF)
     val borderL2 = Color(0x1FFFFFFF)
     val borderL3 = Color(0x29FFFFFF)
-    val brandPrimary = Ds.Bl50
-    val onBrandPrimary = Ds.Bl950
+    val brandPrimary = Ds.DeskAccentDark
+    val onBrandPrimary = Ds.Bl1000
     val labelPrimary = Ds.Bl50
     val labelSecondary = Ds.Bl300
     val labelTertiary = Ds.Bl400
@@ -213,7 +213,7 @@ object DsDark {
     val hoverAccent = Color(0x3DFFFFFF)
     val active = Color(0x24FFFFFF)
     val dangerHover = Color(0x26F87171)
-    val buttonPrimaryHover = Ds.Bl100
+    val buttonPrimaryHover = Ds.Deepseek300
     val buttonPrimaryDimmed = Ds.Bl750
     val buttonInfoFill = Ds.DeskAccentDark
     val buttonInfoHover = Ds.Deepseek500

@@ -245,8 +245,8 @@ private fun DsColors.overWallpaper(): DsColors {
     )
 }
 
-/** Wallpaper settings, same as the desktop plugin panel: opacity 20 %, dark veil 20 %, blur 0. */
-private const val WALLPAPER_OPACITY = 0.20f
+/** Wallpaper settings, same as the desktop plugin panel: opacity 20 % on the desktop, raised to 35 % on the phone; dark veil 20 %, blur 0. */
+private const val WALLPAPER_OPACITY = 0.35f
 private const val WALLPAPER_VEIL_DARK = 0.20f
 
 /** The full palette as a CompositionLocal. */
